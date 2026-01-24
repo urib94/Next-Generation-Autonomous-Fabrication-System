@@ -1,0 +1,83 @@
+# Creality K2 Plus Combo Printer Profile
+# Dual-camera configuration with heated chamber
+
+printer:
+  name: "Creality K2 Plus Combo"
+  manufacturer: "Creality"
+  type: "CoreXY"
+  
+build_volume:
+  x: 350  # mm
+  y: 350  # mm
+  z: 350  # mm
+  
+performance:
+  max_speed: 600      # mm/s (travel)
+  max_print_speed: 500  # mm/s (extrusion)
+  max_acceleration: 20000  # mm/s²
+  
+temperature:
+  max_hotend: 300     # °C
+  max_bed: 110        # °C
+  heated_chamber: true
+  max_chamber_temp: 60  # °C - enables ABS/ASA printing
+  
+cameras:
+  count: 2
+  camera_0:
+    name: "Wide-Angle Camera"
+    position: "wide_angle"
+    resolution: [1920, 1080]
+    fps: 30
+    ai_enabled: true
+    capabilities:
+      - overall_monitoring
+      - spaghetti_detection
+      - warping_detection
+  camera_1:
+    name: "Nozzle Camera"
+    position: "nozzle_close"
+    resolution: [1920, 1080]
+    fps: 30
+    ai_enabled: true
+    capabilities:
+      - extrusion_quality
+      - layer_adhesion
+      - flow_monitoring
+      
+connectivity:
+  - wifi
+  - creality_cloud
+  - local_network
+  
+protocol:
+  type: "creality_api"
+  default_port: 8080
+  encryption: "none"  # Local network
+  
+filament_system:
+  name: "CFS (Creality Filament System)"
+  slots: 4
+  max_slots: 16  # With expansion
+  rfid_enabled: false
+  humidity_control: false
+  
+vlm_config:
+  # Dual-camera requires split VLM configuration
+  # Total VRAM: ~3.5 GB (fits alongside SLM on RTX 2080 Ti)
+  camera_0:
+    model: "moondream2"
+    vram_gb: 1.5
+    tasks:
+      - overall_print_monitoring
+      - spaghetti_detection
+      - warping_detection
+      - print_progress_tracking
+  camera_1:
+    model: "qwen2.5_vl_3b"
+    vram_gb: 2.0
+    tasks:
+      - extrusion_quality_check
+      - layer_adhesion_analysis
+      - flow_compensation_feedback
+      - nozzle_clog_detection

@@ -1,0 +1,80 @@
+# PLA (Polylactic Acid) Material Profile
+# Most common 3D printing material - easy to print, biodegradable
+
+material:
+  name: "PLA"
+  full_name: "Polylactic Acid"
+  type: "thermoplastic"
+  
+temperature:
+  hotend:
+    min: 190
+    optimal: 210
+    max: 230
+  bed:
+    min: 0
+    optimal: 60
+    max: 70
+  chamber:
+    required: false
+    optimal: null
+    
+speed:
+  print:
+    min: 30
+    optimal: 60
+    max: 150
+  travel: 250
+  first_layer: 30
+  
+retraction:
+  distance: 1.0      # mm (for direct drive)
+  speed: 35          # mm/s
+  bowden_distance: 5.0  # mm (for bowden)
+  
+cooling:
+  enabled: true
+  min_fan: 50        # %
+  max_fan: 100       # %
+  bridge_fan: 100    # %
+  
+properties:
+  density: 1.24      # g/cm³
+  glass_transition: 60  # °C
+  strength: "medium"
+  flexibility: "low"
+  heat_resistance: "low"
+  
+# Semantic parameter mappings
+# Maps natural language requests to concrete parameters
+semantic_profiles:
+  high_strength:
+    infill_percent: 60
+    wall_count: 4
+    top_layers: 5
+    bottom_layers: 5
+    infill_pattern: "gyroid"
+    
+  fast_draft:
+    infill_percent: 15
+    wall_count: 2
+    top_layers: 3
+    bottom_layers: 3
+    layer_height: 0.28
+    print_speed: 100
+    
+  high_quality:
+    layer_height: 0.12
+    print_speed: 40
+    wall_count: 3
+    infill_overlap: 30
+    
+  waterproof:
+    wall_count: 5
+    infill_percent: 100
+    top_layers: 6
+    bottom_layers: 6
+    
+  flexible:
+    # PLA is not flexible - suggest alternative
+    warning: "PLA is rigid. Consider TPU for flexible prints."

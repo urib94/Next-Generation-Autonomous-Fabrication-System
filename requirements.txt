@@ -1,0 +1,88 @@
+# Next-Generation Autonomous Fabrication System
+# Requirements for RTX 2080 Ti + Intel 12th Gen i7
+# Python 3.11+
+
+# ============================================
+# Core Orchestration Framework
+# ============================================
+langgraph>=0.2.61
+langchain>=0.3.14
+langchain-core>=0.3.28
+langchain-google-genai>=2.0.8
+
+# ============================================
+# Geometry Engine (CadQuery + Dependencies)
+# ============================================
+cadquery>=2.4.0
+# Note: CadQuery requires OpenCASCADE Technology (OCCT)
+# Recommended: conda install -c conda-forge cadquery
+ocp-vscode>=2.4.0            # VSCode visualization
+trimesh>=4.5.3               # Mesh operations, STL validation
+numpy>=1.26.0                # Numerical operations
+scipy>=1.14.0                # Scientific computing
+
+# ============================================
+# Local AI Models (Ollama)
+# ============================================
+ollama>=0.4.4                # Local model serving
+# Models to pull:
+#   ollama pull qwen2.5:7b-instruct-q4_K_M
+#   ollama pull moondream:latest
+#   ollama pull llava:7b-v1.6
+
+# ============================================
+# Vision & VLM Support
+# ============================================
+transformers>=4.47.1         # HuggingFace models
+torch>=2.5.1                 # PyTorch backend
+torchvision>=0.20.1          # Vision utilities
+accelerate>=1.2.1            # Model acceleration
+bitsandbytes>=0.45.0         # Quantization support
+
+# ============================================
+# Computer Vision
+# ============================================
+opencv-python>=4.10.0        # Image processing
+pillow>=11.0.0               # Image manipulation
+scikit-image>=0.24.0         # Image analysis
+
+# ============================================
+# Hardware Communication
+# ============================================
+pyserial>=3.5                # Serial communication (USB)
+paho-mqtt>=2.1.0             # MQTT protocol (network printers)
+
+# ============================================
+# Configuration & Utilities
+# ============================================
+pydantic>=2.10.4             # Data validation
+pydantic-settings>=2.7.1     # Settings management
+pyyaml>=6.0.2                # YAML parsing
+python-dotenv>=1.0.1         # Environment variables
+httpx>=0.28.1                # Async HTTP client
+aiofiles>=24.1.0             # Async file operations
+structlog>=24.4.0            # Structured logging
+
+# ============================================
+# Development & Testing
+# ============================================
+pytest>=8.3.4
+pytest-asyncio>=0.25.2
+pytest-cov>=6.0.0
+black>=24.10.0
+isort>=5.13.2
+mypy>=1.14.1
+ruff>=0.8.6
+
+# ============================================
+# Optional: Jupyter Support
+# ============================================
+jupyter>=1.0.0
+ipykernel>=6.29.0
+jupyterlab>=4.3.4
+
+# ============================================
+# Type Stubs
+# ============================================
+types-pyyaml>=6.0.12
+types-pillow>=10.2.0

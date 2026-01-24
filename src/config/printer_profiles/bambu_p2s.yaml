@@ -1,0 +1,62 @@
+# Bambu Lab P2S Printer Profile
+# Single-camera configuration with AMS 2 Pro filament system
+
+printer:
+  name: "Bambu Lab P2S"
+  manufacturer: "Bambu Lab"
+  type: "CoreXY"
+  
+build_volume:
+  x: 256  # mm
+  y: 256  # mm
+  z: 256  # mm
+  
+performance:
+  max_speed: 600      # mm/s (travel)
+  max_print_speed: 500  # mm/s (extrusion)
+  max_acceleration: 20000  # mm/s²
+  
+temperature:
+  max_hotend: 300     # °C
+  max_bed: 110        # °C
+  heated_chamber: false
+  
+cameras:
+  count: 1
+  camera_0:
+    name: "Top-Down Camera"
+    position: "top_down"
+    resolution: [1920, 1080]
+    fps: 30
+    ai_enabled: true
+    capabilities:
+      - spaghetti_detection
+      - first_layer_check
+      
+connectivity:
+  - wifi
+  - lan
+  - bambu_cloud
+  
+protocol:
+  type: "bambu_mqtt"
+  default_port: 8883
+  encryption: "TLS"
+  
+filament_system:
+  name: "AMS 2 Pro"
+  slots: 4
+  max_slots: 20  # With multiple AMS units
+  rfid_enabled: true
+  humidity_control: true
+  
+vlm_config:
+  primary_camera:
+    model: "qwen2.5_vl_7b"
+    vram_gb: 5.0
+    tasks:
+      - print_quality_assessment
+      - spaghetti_detection
+      - first_layer_inspection
+      - completion_verification
+      - defect_detection
