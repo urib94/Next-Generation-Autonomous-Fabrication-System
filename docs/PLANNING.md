@@ -39,10 +39,10 @@ This system implements autonomous 3D printing through a multi-agent architecture
 ### 3.1 Cloud API (High-Fidelity Mode)
 | Agent | Model | Cost/1M tokens | Use Case |
 |-------|-------|----------------|----------|
-| Planner | Gemini 2.5 Pro | $11.25 in / $45 out | Complex reasoning |
-| Coder | Gemini 2.5 Pro | $11.25 in / $45 out | CadQuery generation |
-| Optimizer | Gemini 2.5 Flash | $0.75 in / $3 out | Parameter tuning |
-| Eco Tasks | Gemini 2.5 Flash-Lite | $0.30 in / $1.20 out | Iterative loops |
+| Planner | Gemini 3 Pro | $11.25 in / $45 out | Complex reasoning |
+| Coder | Gemini 3 Pro | $11.25 in / $45 out | CadQuery generation |
+| Optimizer | Gemini 3 Flash | $0.75 in / $3 out | Parameter tuning |
+| Eco Tasks | Gemini 3 Flash-Lite | $0.30 in / $1.20 out | Iterative loops |
 
 ### 3.2 Local Models (RTX 2080 Ti)
 | Role | Model | VRAM | Speed | Purpose |
@@ -80,8 +80,8 @@ This system implements autonomous 3D printing through a multi-agent architecture
 ├─────────────────────┬──────────────────────────────────────────┤
 │ TASK                │ HANDLER                                   │
 ├─────────────────────┼──────────────────────────────────────────┤
-│ Intent Decomposition│ Cloud LLM (Gemini 2.5 Pro)               │
-│ CadQuery Generation │ Cloud LLM (Gemini 2.5 Pro)               │
+│ Intent Decomposition│ Cloud LLM (Gemini 3 Pro)               │
+│ CadQuery Generation │ Cloud LLM (Gemini 3 Pro)               │
 │ Visual Critique     │ Local VLM (Qwen2.5-VL-7B) + PIVOT        │
 │ Real-time Monitor   │ Local VLM (Moondream2)                   │
 │ G-code Validation   │ Local SLM (Qwen2.5-7B)                   │
@@ -181,12 +181,12 @@ G-code → [SafetyGuardrails] → [GCodeExecutor] → Printer
 
 ### High-Fidelity Mode
 - **When**: Complex designs, new geometries, critical prints
-- **Models**: Gemini 2.5 Pro (reasoning), Qwen-VL-7B (local vision)
+- **Models**: Gemini 3 Pro (reasoning), Qwen-VL-7B (local vision)
 - **Est. Cost**: $0.05-0.15 per design iteration
 
 ### Eco-Mode
 - **When**: Simple modifications, iterative refinements, monitoring
-- **Models**: Gemini 2.5 Flash-Lite (cloud), Qwen2.5-7B + Moondream2 (local)
+- **Models**: Gemini 3 Flash-Lite (cloud), Qwen2.5-7B + Moondream2 (local)
 - **Est. Cost**: $0.01-0.03 per design iteration
 
 ---
